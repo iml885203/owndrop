@@ -70,6 +70,7 @@ const messages = {
   dropped: "OwnDrop に送信しました",
   clipboardUnavailable: "クリップボードを利用できません。テキスト欄に直接貼り付けてください。",
   clipboardEmpty: "クリップボードが空です。",
+  clipboardPasteHelp: "このブラウザーではボタンからクリップボードを読み取れませんでした。テキスト欄を長押しして「ペースト」を選ぶか、Ctrl/Cmd+V を使ってください。画像は自動送信されます。テキストは貼り付け後に送信してください。ファイルのアップロードも利用できます。",
   clipboardDenied: "クリップボードへのアクセスが拒否されました。テキスト欄に直接貼り付けてください。",
   clipboardCopied: "クリップボードにコピーしました。",
   clipboardBlocked: "ブラウザーがクリップボードへの書き込みをブロックしました。",

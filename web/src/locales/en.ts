@@ -68,6 +68,7 @@ const messages = {
   dropped: "Sent to OwnDrop",
   clipboardUnavailable: "Clipboard access is unavailable. Paste into the text box directly.",
   clipboardEmpty: "The clipboard is empty.",
+  clipboardPasteHelp: "This browser could not read the clipboard with the button. Press and hold the text box and choose Paste (or use Ctrl/Cmd+V). Images send automatically; for text, tap Send text after pasting. You can also use Upload files.",
   clipboardDenied: "Clipboard access was denied. Paste into the text box directly.",
   clipboardCopied: "Copied to the clipboard.",
   clipboardBlocked: "The browser blocked clipboard access.",

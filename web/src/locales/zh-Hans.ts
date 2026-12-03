@@ -70,6 +70,7 @@ const messages = {
   dropped: "已发送到 OwnDrop",
   clipboardUnavailable: "无法访问剪贴板，请直接粘贴到文本框。",
   clipboardEmpty: "剪贴板为空。",
+  clipboardPasteHelp: "浏览器无法通过按钮读取剪贴板。请长按文本框选择“粘贴”（或按 Ctrl/Cmd+V）；图片会自动发送，文字请粘贴后点击“发送文本”。也可使用“上传文件”。",
   clipboardDenied: "剪贴板访问被拒绝，请直接粘贴到文本框。",
   clipboardCopied: "已复制到剪贴板。",
   clipboardBlocked: "浏览器阻止了剪贴板访问。",

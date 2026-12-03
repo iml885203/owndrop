@@ -70,6 +70,7 @@ const messages = {
   dropped: "OwnDrop에 보냈습니다",
   clipboardUnavailable: "클립보드를 사용할 수 없습니다. 입력란에 직접 붙여넣으세요.",
   clipboardEmpty: "클립보드가 비어 있습니다.",
+  clipboardPasteHelp: "이 브라우저에서는 버튼으로 클립보드를 읽을 수 없습니다. 입력란을 길게 눌러 붙여넣기를 선택하거나 Ctrl/Cmd+V를 사용하세요. 이미지는 자동 전송되며 텍스트는 붙여넣은 뒤 전송하세요. 파일 업로드도 사용할 수 있습니다.",
   clipboardDenied: "클립보드 접근이 거부되었습니다. 입력란에 직접 붙여넣으세요.",
   clipboardCopied: "클립보드에 복사했습니다.",
   clipboardBlocked: "브라우저가 클립보드 접근을 차단했습니다.",

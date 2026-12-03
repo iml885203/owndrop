@@ -70,6 +70,7 @@ const messages = {
   dropped: "已傳送到 OwnDrop",
   clipboardUnavailable: "無法存取剪貼簿，請直接貼到文字框。",
   clipboardEmpty: "剪貼簿是空的。",
+  clipboardPasteHelp: "瀏覽器無法透過按鈕讀取剪貼簿。請長按文字框選「貼上」（或按 Ctrl/Cmd+V）；圖片會自動傳送，文字請貼上後按「傳送文字」。也可改用「上傳檔案」。",
   clipboardDenied: "剪貼簿存取遭拒，請直接貼到文字框。",
   clipboardCopied: "已複製到剪貼簿。",
   clipboardBlocked: "瀏覽器封鎖了剪貼簿存取。",

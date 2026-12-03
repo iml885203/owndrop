@@ -1,11 +1,13 @@
 import { t } from "../i18n";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Check, Clipboard, Pencil, Send, Upload } from "lucide-react";
 
 interface ComposerProps {
   device: string;
   onDeviceChange: (name: string) => void;
   busy: boolean;
+  readingClipboard: boolean;
+  clipboardHelp: string;
   uploadProgress: string;
   maxFileMb: number;
   maxPresignedFileMb: number;
@@ -19,6 +21,8 @@ export function Composer({
   device,
   onDeviceChange,
   busy,
+  readingClipboard,
+  clipboardHelp,
   uploadProgress,
   maxFileMb,
   maxPresignedFileMb,
@@ -31,6 +35,7 @@ export function Composer({
   const [editingDevice, setEditingDevice] = useState(false);
   const [deviceDraft, setDeviceDraft] = useState(device);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const clipboardHelpId = useId();
 
   const submitText = async () => {
     const trimmed = text.trim();
@@ -98,6 +103,7 @@ export function Composer({
         value={text}
         onChange={(e) => setText(e.target.value)}
         aria-label={t("textOrLink")}
+        aria-describedby={clipboardHelp ? clipboardHelpId : undefined}
         placeholder={t("pastePlaceholder")}
         maxLength={65536}
         onKeyDown={(e) => {
@@ -145,13 +151,19 @@ export function Composer({
         <button
           type="button"
           className="btn btn-outline min-w-0 px-2! py-1!"
-          disabled={busy}
+          disabled={busy || readingClipboard}
           onClick={() => void onPasteAndSend()}
         >
           <Clipboard className="size-4 shrink-0" />
           <span className="min-w-0">{t("pasteDrop")}</span>
         </button>
       </div>
+
+      {clipboardHelp && (
+        <p id={clipboardHelpId} role="status" className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+          {clipboardHelp}
+        </p>
+      )}
 
       <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
         {t("fileLimit", { size: directUploadEnabled ? maxPresignedFileMb : maxFileMb })}

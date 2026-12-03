@@ -8,6 +8,7 @@ import { ImageModal } from "./components/ImageModal";
 import { ItemCard } from "./components/ItemCard";
 import type { DropItem, MeInfo, SessionInfo } from "./types";
 import { formatBytes, guessDeviceName } from "./utils";
+import { readPastedContent, type PastedContent } from "./clipboard";
 
 export function App() {
   const [session, setSession] = useState<SessionInfo | null>(null);
@@ -22,6 +23,8 @@ export function App() {
   const [loadingItems, setLoadingItems] = useState(false);
   const [search, setSearch] = useState("");
   const [busy, setBusy] = useState(false);
+  const [readingClipboard, setReadingClipboard] = useState(false);
+  const [clipboardHelp, setClipboardHelp] = useState("");
   const [uploadProgress, setUploadProgress] = useState("");
   const [pinningId, setPinningId] = useState("");
   const [dragging, setDragging] = useState(false);
@@ -239,31 +242,26 @@ export function App() {
   };
 
   const handlePasteAndSend = async () => {
-    if (!navigator.clipboard) {
-      flash(t("clipboardUnavailable"));
-      return;
-    }
+    if (busy || readingClipboard) return;
+    setReadingClipboard(true);
+    setClipboardHelp("");
+    let content: PastedContent;
     try {
-      if (typeof navigator.clipboard.read === "function") {
-        const entries = await navigator.clipboard.read();
-        for (const entry of entries) {
-          const imgType = entry.types.find((t) => t.startsWith("image/"));
-          if (imgType) {
-            const blob = await entry.getType(imgType);
-            const ext = imgType.split("/")[1]?.replace("jpeg", "jpg") || "png";
-            await handleUploadFiles([new File([blob], `clipboard-${Date.now()}.${ext}`, { type: imgType })]);
-            return;
-          }
-        }
-      }
-      const text = (await navigator.clipboard.readText()).trim();
-      if (!text) {
-        flash(t("clipboardEmpty"));
-        return;
-      }
-      await handleSendText(text);
+      content = await readPastedContent(navigator.clipboard);
     } catch {
-      flash(t("clipboardDenied"));
+      // A rejected read, unsupported representation, or failed image decode
+      // is not proof that the user denied permission. Keep recovery visible.
+      setClipboardHelp(t("clipboardPasteHelp"));
+      return;
+    } finally {
+      setReadingClipboard(false);
+    }
+    if (content.kind === "empty") flash(t("clipboardEmpty"));
+    else if (content.kind === "text") await handleSendText(content.text);
+    else {
+      const type = content.blob.type || "image/png";
+      const ext = type.split("/")[1]?.replace("jpeg", "jpg") || "png";
+      await handleUploadFiles([new File([content.blob], `clipboard-${Date.now()}.${ext}`, { type })]);
     }
   };
 
@@ -461,6 +459,8 @@ export function App() {
               device={device}
               onDeviceChange={handleDeviceChange}
               busy={busy}
+              readingClipboard={readingClipboard}
+              clipboardHelp={clipboardHelp}
               uploadProgress={uploadProgress}
               maxFileMb={me?.maxFileMb ?? 90}
               maxPresignedFileMb={me?.maxPresignedFileMb ?? 512}
